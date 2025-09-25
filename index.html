@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Weather app</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet">
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    body {
+      background-color: hsl(243, 96%, 9%);
+      display: grid;
+      place-content: center;
+      font-family: DM Sans;
+
+    }
+
+    .container {
+      width: 1400px;
+      padding-top: 20px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .top select {
+      background-color: hsl(243, 23%, 24%);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 0;
+
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      font-family: Bricolage Grotesque;
+      margin-bottom: 70px;
+    }
+
+    .INPUTS {
+      text-align: center;
+      color: white;
+    }
+
+    .search {
+      background-color: hsl(243, 23%, 24%);
+      border: 0;
+      padding: 15px;
+      padding-right: 200px;
+      border-radius: 10px;
+    }
+
+    .span-search {
+      background-color: hsl(233, 67%, 56%);
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    .Berlin {
+      color: white;
+      display: flex;
+
+
+      grid-column: 1/2;
+      grid-row: 1/2;
+
+    }
+
+    .background-img {
+      position: relative;
+
+      ;
+    }
+
+    .in-the-img {
+      position: absolute;
+      display: flex;
+      padding: 50px 10px;
+      padding-left: 30px;
+      width: 700px;
+      height: 100px;
+      justify-content: space-between;
+      /* margin-top: 30px; */
+
+    }
+
+    .img-Berlin {
+      display: flex;
+      margin-top: -40px;
+
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 2fr 3fr;
+      height: 700px;
+      gap: 20PX;
+      margin-top: 60PX;
+      width: 1200px;
+
+
+    }
+
+    .grid-place {
+      display: grid;
+      place-content: center;
+    }
+
+    .left-bottom {
+      grid-row: 2/3;
+      grid-column: 1/2;
+
+    }
+
+    .hourly {
+      grid-row: 1/3;
+      grid-column: 2/3;
+      background-color: hsl(243, 23%, 24%);
+      padding: 20px;
+      padding-top: 0;
+      border-radius: 20px;
+      color: white;
+      margin-right: 30px;
+
+    }
+
+    .h-and-opt {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .h-and-opt select {
+      background-color: hsl(243, 23%, 30%);
+      border: 0;
+      border-radius: 10PX;
+      padding: 5PX;
+      height: 40PX;
+      margin-top: 15PX;
+      color: white;
+      font-weight: 600;
+    }
+
+    .grid-hourly {
+      margin-top: 30px;
+    }
+
+    .grid-hourly div {
+      margin-bottom: 20px;
+    }
+
+    .hour-1 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-2 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-3 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-4 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-5 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-6 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-7 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .hour-8 {
+      background-color: hsl(243, 23%, 24%);
+      border: 2px solid hsl(245, 23%, 29%);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      padding: 5px;
+    }
+
+    .boxes {
+      color: white;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 150px;
+      gap: 20px;
+      width: 800px;
+
+    }
+
+    .box-1 {
+      grid-column: 1/2;
+      background-color: hsl(243, 23%, 24%);
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .box-2 {
+      grid-column: 2/3;
+      background-color: hsl(243, 23%, 24%);
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .box-3 {
+      grid-column: 3/4;
+      background-color: hsl(243, 23%, 24%);
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .box-4 {
+      grid-column: 4/5;
+      background-color: hsl(243, 23%, 24%);
+      padding: 10px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .daily {
+      color: white;
+    }
+
+    .grid-daily {
+      display: flex;
+      color: white;
+      height: 180px;
+      width: 800px;
+      justify-content: space-between;
+    }
+
+    .cont-1 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+
+    .cont-2 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+
+    .cont-3 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+
+    .cont-4 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+
+    .cont-5 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+
+    .cont-6 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+
+    .cont-7 {
+      background-color: hsl(243, 23%, 24%);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 20px;
+      margin-right: 10px;
+      width: 105px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="top"><img src="assets/images/logo.svg"> <select>
+        <option>Units</option>
+        <option>Imperial</option>
+        <option>Metric</option>
+      </select>
+    </div>
+
+
+
+
+    <h1>How's the sky looking today?</h1>
+
+    <DIV CLASS="INPUTS"><input class="search" type="text" placeholder="Search for a place..."> <span
+        class="span-search">
+        Search</span></DIV>
+    <div class="grid-place">
+      <div class="main-grid">
+        <div class="Berlin">
+          <img src="assets/images/bg-today-large.svg" class="background-img">
+          <div class="in-the-img">
+            <div class="text-Berlin">
+              <h3>Berlin,Germany</h3>
+              <span>Tuesday,Aug 5,2025</span>
+            </div>
+            <div class="img-Berlin"><img src="assets/images/icon-sunny.webp" width="200px" height="200px"><span
+                style="margin-top: 50px;font-size: 80px;font-family: DM Sans;">20'</span>
+            </div>
+          </div>
+        </div>
+        <div class="left-bottom">
+          <div class="boxes">
+            <div class="box-1"><span>Feels like</span><br><span style="font-size: 30px;font-weight: 200;">18'</span>
+            </div>
+
+            <div class="box-2">
+              <span>Humidity</span><br><span style="font-size: 30px;font-weight: 200;">46%</span>
+            </div>
+            <div class="box-3">
+              <span> Wind</span><br><span style="font-size: 30px;font-weight: 200;">14 km/h</span>
+            </div>
+            <div class="box-4">
+              <span>Precipitation</span><br><span style="font-size: 30px;font-weight: 200;">0 mm</span>
+            </div>
+          </div>
+          <div class="daily">
+            <h4>Daily forecast</h4>
+            <div class="grid-daily">
+              <div class="cont-1"><span>tue</span><img src="assets/images/icon-rain.webp" width="50px"><span>20'
+                  14'</span></div>
+              <div class="cont-2"><span>Wed</span><img src="assets/images/icon-drizzle.webp" width="50px"><span>21'
+                  15'</span></div>
+              <div class="cont-3"><span>Thu</span><img src="assets/images/icon-sunny.webp" width="50px"><span>24'
+                  14'</span></div>
+              <div class="cont-4"><span>Fri</span><img src="assets/images/icon-partly-cloudy.webp"
+                  width="50px"><span>25'
+                  13'</span>
+              </div>
+              <div class="cont-5"><span>Sat</span><img src="assets/images/icon-storm.webp" width="50px"><span>21'
+                  15'</span></div>
+              <div class="cont-6"><span>Sun</span><img src="assets/images/icon-snow.webp" width="50px"><span>25'
+                  16'</span></div>
+              <div class="cont-7"><span>Mon</span><img src="assets/images/icon-fog.webp" width="50px"> <span>24'
+                  15'</span></div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="hourly">
+          <div class="h-and-opt">
+            <h4>Hourly forecast</h4> <select>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+            </select>
+          </div>
+          <DIV CLASS="grid-hourly">
+            <div class="hour-1"><img src="assets/images/icon-overcast.webp" width="40PX"><span>3
+                PM</span><span>20'</span>
+            </div>
+            <div class="hour-2"><img src="assets/images/icon-partly-cloudy.webp" width="40px"><span>4
+                PM</span><span>20'</span></div>
+            <div class="hour-3"><img src="assets/images/icon-sunny.webp" width="40px"><span>5 PM</span><span>20'</span>
+            </div>
+            <div class="hour-4"><img src="assets/images/icon-overcast.webp" width="40px"><span>6
+                PM</span><span>19'</span>
+            </div>
+            <div class="hour-5"><img src="assets/images/icon-snow.webp" width="40px"><span>7 PM</span><span>18'</span>
+            </div>
+            <div class="hour-6"><img src="assets/images/icon-fog.webp" width="40px"><span>8 PM</span><span>18'</span>
+            </div>
+            <div class="hour-7"><img src="assets/images/icon-snow.webp" width="40px"><span>9 PM</span><span>17'</span>
+            </div>
+            <div class="hour-8"><img src="assets/images/icon-overcast.webp" width="40px"><span>10
+                PM</span><span>17'</span></div>
+          </DIV>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+
+</html>
